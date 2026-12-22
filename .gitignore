@@ -1,0 +1,24 @@
+# Сборочные каталоги
+bin/
+obj/
+artifacts/
+dist/
+.build/
+.nuget/
+.probe/
+.tools/
+NuGet.Offline.Config
+NuGet.Config
+
+# Пользовательские файлы IDE
+.vs/
+.idea/
+*.user
+*.suo
+
+# Результаты демонстрационного запуска
+samples/*/JPEG/
+
+# Python
+__pycache__/
+*.pyc

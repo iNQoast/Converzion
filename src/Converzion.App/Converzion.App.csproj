@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>Converzion.App</RootNamespace>
+    <AssemblyName>Converzion</AssemblyName>
+    <Version>1.2.0</Version>
+    <Product>Converzion</Product>
+    <AssemblyTitle>Converzion — конвертер WEBP и HEIC в JPEG</AssemblyTitle>
+    <Description>Пакетный конвертер WEBP и HEIC в JPEG</Description>
+    <Company>vibecoded by iNQoast</Company>
+    <Authors>vibecoded by iNQoast</Authors>
+    <Copyright>© 2026 vibecoded by iNQoast</Copyright>
+    <NeutralLanguage>ru-RU</NeutralLanguage>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <SatelliteResourceLanguages>ru</SatelliteResourceLanguages>
+    <StartupObject>Converzion.App.Program</StartupObject>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(IncludeUiSmokeTest)' == 'true'">
+    <DefineConstants>$(DefineConstants);UI_SMOKE_TEST</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Converzion.Core\Converzion.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets\app.ico" />
+    <Resource Include="Assets\logo.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <AssemblyMetadata Include="Manufacturer" Value="vibecoded by iNQoast" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(Configuration)' == 'Release'">
+    <Compile Remove="Diagnostics\**\*.cs" Condition="'$(IncludeUiSmokeTest)' != 'true'" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <RootNamespace>Converzion.Core</RootNamespace>
+    <AssemblyName>Converzion.Core</AssemblyName>
+    <Version>1.2.0</Version>
+    <Product>Converzion</Product>
+    <AssemblyTitle>Converzion Core — движок конвертации</AssemblyTitle>
+    <Description>Ядро Converzion: автоопределение WEBP/HEIC и пакетная конвертация в JPEG.</Description>
+    <Company>vibecoded by iNQoast</Company>
+    <Authors>vibecoded by iNQoast</Authors>
+    <Copyright>© 2026 vibecoded by iNQoast</Copyright>
+    <NeutralLanguage>ru-RU</NeutralLanguage>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyMetadata Include="Manufacturer" Value="vibecoded by iNQoast" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Magick.NET-Q8-AnyCPU" Version="15.1.2" />
+  </ItemGroup>
+</Project>

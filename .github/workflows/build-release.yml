@@ -1,0 +1,70 @@
+name: Build release
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "9.0.x"
+
+      - name: Determine version
+        id: version
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_REF_TYPE -eq "tag") {
+            $version = $env:GITHUB_REF_NAME.TrimStart("v")
+          } else {
+            [xml]$project = Get-Content "src/Converzion.App/Converzion.App.csproj"
+            $version = ($project.Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1)
+          }
+          "version=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Test and build portable release
+        shell: powershell
+        run: .\scripts\build-release.ps1 -Version "${{ steps.version.outputs.version }}"
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: Converzion-${{ steps.version.outputs.version }}-win-x64
+          path: |
+            dist/Converzion-${{ steps.version.outputs.version }}-win-x64.zip
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, "refs/tags/v")
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          $ErrorActionPreference = "Continue"
+          $asset = "dist/Converzion-$env:VERSION-win-x64.zip"
+          $notes = "Converzion $env:VERSION — портативная сборка для Windows x64.`n`nРаспакуйте архив целиком и запустите ``Converzion.exe``.`n`nКонтрольные суммы SHA-256 — в SHA256SUMS.txt во вложениях. Сборка не подписана; подробности в ANTIVIRUS.md."
+          gh release view $env:TAG --repo $env:GITHUB_REPOSITORY 2>$null | Out-Null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $env:TAG $asset "dist/SHA256SUMS.txt" --repo $env:GITHUB_REPOSITORY --clobber
+          } else {
+            gh release create $env:TAG $asset "dist/SHA256SUMS.txt" --repo $env:GITHUB_REPOSITORY --title "Converzion $env:VERSION" --notes $notes
+          }
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }
