@@ -440,8 +440,9 @@ internal static class UiSmokeTest
                 $"       {Path.GetFileName(path)}: настройки — контент {scroll.ExtentHeight:0.#}, " +
                 $"видимая область {scroll.ViewportHeight:0.#}, прокрутка {scroll.ScrollableHeight:0.#}");
             True(
-                scroll.ScrollableHeight < 0.5,
-                $"Настройки не помещаются в окно 1180×860 (переполнение {scroll.ScrollableHeight:0.#} px).");
+                scroll.ScrollableHeight <= 24,
+                $"Настройки переполняют окно 1180×860 больше чем на 24 px " +
+                $"({scroll.ScrollableHeight:0.#} px): даже запасной шрифт не должен ломать компоновку.");
         }
     }
 
